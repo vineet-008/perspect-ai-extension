@@ -1,0 +1,302 @@
+/* Truth Analyzer Floating Overlay - Fixed Positioning */
+#truth-analyzer-container {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    pointer-events: none !important;
+    z-index: 2147483647 !important;
+    display: none !important;
+}
+
+#truth-analyzer-overlay {
+    position: absolute !important;
+    top: 20px !important;
+    right: 20px !important;
+    pointer-events: auto !important;
+    transform: translate3d(0, 0, 0) !important;
+}
+
+.truth-analyzer-floating {
+    width: 350px !important;
+    background: white !important;
+    border-radius: 12px !important;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3) !important;
+    border: 1px solid #e1e5e9 !important;
+    overflow: hidden !important;
+    transition: all 0.3s ease !important;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    pointer-events: auto !important;
+}
+
+.truth-analyzer-floating.minimized {
+    width: 250px !important;
+}
+
+.truth-analyzer-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    color: white !important;
+    padding: 12px 16px !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    cursor: move !important;
+    user-select: none !important;
+}
+
+.header-main {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+}
+
+.truth-analyzer-header h3 {
+    margin: 0 !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+}
+
+.credibility-badge {
+    padding: 4px 8px !important;
+    border-radius: 12px !important;
+    font-size: 12px !important;
+    font-weight: bold !important;
+    background: rgba(255,255,255,0.2) !important;
+}
+
+.credibility-badge.high { background: rgba(40, 167, 69, 0.9) !important; }
+.credibility-badge.medium { background: rgba(255, 193, 7, 0.9) !important; }
+.credibility-badge.low { background: rgba(220, 53, 69, 0.9) !important; }
+
+.truth-analyzer-controls {
+    display: flex !important;
+    gap: 4px !important;
+}
+
+.truth-analyzer-controls button {
+    background: rgba(255,255,255,0.2) !important;
+    border: none !important;
+    color: white !important;
+    width: 24px !important;
+    height: 24px !important;
+    border-radius: 4px !important;
+    cursor: pointer !important;
+    font-size: 14px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    pointer-events: auto !important;
+}
+
+.truth-analyzer-controls button:hover {
+    background: rgba(255,255,255,0.3) !important;
+}
+
+.truth-analyzer-body {
+    padding: 16px !important;
+    max-height: 500px !important;
+    overflow-y: auto !important;
+    pointer-events: auto !important;
+}
+
+/* Rest of the CSS styles remain the same as previous version */
+.overview-section {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+    margin-bottom: 16px !important;
+}
+
+.overview-item {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 8px !important;
+    background: #f8f9fa !important;
+    border-radius: 6px !important;
+    font-size: 12px !important;
+}
+
+.overview-label {
+    color: #6c757d !important;
+}
+
+.overview-value {
+    font-weight: bold !important;
+}
+
+.overview-value.high { color: #28a745 !important; }
+.overview-value.medium { color: #ffc107 !important; }
+.overview-value.low { color: #dc3545 !important; }
+.overview-value.ai-warning { color: #dc3545 !important; }
+
+.verdict-likely_real { color: #28a745 !important; }
+.verdict-likely_false { color: #dc3545 !important; }
+.verdict-questionable { color: #ffc107 !important; }
+
+.reality-section, .ai-section, .issues-section, .summary-section {
+    margin-bottom: 16px !important;
+}
+
+.reality-section h4, .ai-section h4, .issues-section h4, .summary-section h4 {
+    margin: 0 0 8px 0 !important;
+    font-size: 13px !important;
+    color: #333 !important;
+}
+
+.reality-content, .ai-content {
+    background: #f8f9fa !important;
+    padding: 12px !important;
+    border-radius: 8px !important;
+}
+
+.verdict-badge {
+    display: inline-block !important;
+    padding: 4px 8px !important;
+    border-radius: 12px !important;
+    font-size: 11px !important;
+    font-weight: bold !important;
+    margin-bottom: 8px !important;
+}
+
+.verdict-badge.verdict-likely_real { background: #d4edda !important; color: #155724 !important; }
+.verdict-badge.verdict-likely_false { background: #f8d7da !important; color: #721c24 !important; }
+.verdict-badge.verdict-questionable { background: #fff3cd !important; color: #856404 !important; }
+
+.confidence, .ai-score {
+    font-size: 11px !important;
+    color: #6c757d !important;
+    margin-bottom: 8px !important;
+}
+
+.reasons {
+    font-size: 11px !important;
+}
+
+.reason {
+    margin-bottom: 4px !important;
+    color: #495057 !important;
+}
+
+.ai-section.warning {
+    background: #fff3cd !important;
+    border: 1px solid #ffeaa7 !important;
+    border-radius: 8px !important;
+    padding: 12px !important;
+}
+
+.ai-score {
+    font-weight: bold !important;
+    color: #856404 !important;
+}
+
+.issues-list {
+    background: #f8f9fa !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;
+}
+
+.issue-item {
+    padding: 10px !important;
+    border-bottom: 1px solid #e9ecef !important;
+}
+
+.issue-item:last-child {
+    border-bottom: none !important;
+}
+
+.issue-statement {
+    font-style: italic !important;
+    margin-bottom: 6px !important;
+    font-size: 11px !important;
+    color: #495057 !important;
+}
+
+.issue-reason {
+    font-size: 11px !important;
+    color: #6c757d !important;
+    margin-bottom: 4px !important;
+}
+
+.issue-risk {
+    font-size: 10px !important;
+    font-weight: bold !important;
+}
+
+.risk-high { color: #dc3545 !important; }
+.risk-medium { color: #ffc107 !important; }
+.risk-low { color: #28a745 !important; }
+
+.summary-text {
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    color: #495057 !important;
+    margin: 0 !important;
+}
+
+.fallback-note {
+    font-size: 10px !important;
+    color: #6c757d !important;
+    margin-top: 8px !important;
+    font-style: italic !important;
+}
+
+.actions-section {
+    display: flex !important;
+    gap: 8px !important;
+    margin-top: 16px !important;
+}
+
+.action-btn {
+    flex: 1 !important;
+    padding: 8px 12px !important;
+    border: none !important;
+    border-radius: 6px !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    cursor: pointer !important;
+    transition: background 0.2s !important;
+    pointer-events: auto !important;
+}
+
+.reanalyze-btn {
+    background: #667eea !important;
+    color: white !important;
+}
+
+.reanalyze-btn:hover {
+    background: #5a6fd8 !important;
+}
+
+.close-btn {
+    background: #6c757d !important;
+    color: white !important;
+}
+
+.close-btn:hover {
+    background: #5a6268 !important;
+}
+
+.loading-spinner {
+    border: 2px solid #f3f3f3 !important;
+    border-top: 2px solid #667eea !important;
+    border-radius: 50% !important;
+    width: 30px !important;
+    height: 30px !important;
+    animation: spin 1s linear infinite !important;
+    margin: 0 auto 15px !important;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.truth-analyzer-floating.error {
+    border-left: 4px solid #dc3545 !important;
+}
+
+.truth-analyzer-floating.error .truth-analyzer-header {
+    background: #dc3545 !important;
+}

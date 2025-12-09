@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Perspect AI",
+  "version": "1.3",
+  "description": "AI-powered fact-checking with GNews integration",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://*/*",
+    "http://*/*",
+    "https://api.exa.ai/*",
+    "https://gnews.io/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Truth Analyzer AI"
+  }
+}

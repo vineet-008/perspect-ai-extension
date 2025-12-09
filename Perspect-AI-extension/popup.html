@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            width: 800px;
+            height: 600px;
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f8f9fa;
+        }
+
+        .container {
+            display: flex;
+            height: 100%;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 300px;
+            background: white;
+            border-right: 1px solid #e9ecef;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .controls {
+            padding: 16px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .analyze-btn {
+            width: 100%;
+            padding: 12px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-bottom: 12px;
+        }
+
+        .analyze-btn:hover {
+            background: #5a6fd8;
+        }
+
+        .clear-btn {
+            width: 100%;
+            padding: 8px;
+            background: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .clear-btn:hover {
+            background: #5a6268;
+        }
+
+        .history-list {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .history-item {
+            padding: 12px 16px;
+            border-bottom: 1px solid #f1f3f4;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .history-item:hover {
+            background: #f8f9fa;
+        }
+
+        .history-item.active {
+            background: #e7f3ff;
+            border-right: 3px solid #667eea;
+        }
+
+        .history-title {
+            font-weight: 600;
+            font-size: 13px;
+            margin-bottom: 4px;
+            color: #333;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .history-url {
+            font-size: 11px;
+            color: #667eea;
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .history-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: #6c757d;
+        }
+
+        .history-score {
+            font-weight: bold;
+        }
+
+        .score-high { color: #28a745; }
+        .score-medium { color: #ffc107; }
+        .score-low { color: #dc3545; }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .analysis-header {
+            background: white;
+            padding: 20px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .analysis-header h2 {
+            margin: 0 0 8px 0;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .analysis-url {
+            color: #667eea;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .analysis-overview {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .overview-card {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .overview-value {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .overview-label {
+            font-size: 11px;
+            color: #6c757d;
+            text-transform: uppercase;
+        }
+
+        .analysis-body {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .section {
+            background: white;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .section h3 {
+            margin: 0 0 12px 0;
+            font-size: 14px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .reality-assessment {
+            border-left: 4px solid #28a745;
+        }
+
+        .reality-assessment.likely_false {
+            border-left-color: #dc3545;
+        }
+
+        .reality-assessment.questionable {
+            border-left-color: #ffc107;
+        }
+
+        .ai-detection {
+            border-left: 4px solid #ffc107;
+        }
+
+        .issues-section {
+            border-left: 4px solid #dc3545;
+        }
+
+        .verdict-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .verdict-likely_real { background: #d4edda; color: #155724; }
+        .verdict-likely_false { background: #f8d7da; color: #721c24; }
+        .verdict-questionable { background: #fff3cd; color: #856404; }
+
+        .issue-item {
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+
+        .issue-statement {
+            font-weight: 500;
+            margin-bottom: 6px;
+            color: #333;
+        }
+
+        .issue-reason {
+            font-size: 12px;
+            color: #6c757d;
+            margin-bottom: 4px;
+        }
+
+        .issue-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+        }
+
+        .risk-high { color: #dc3545; font-weight: bold; }
+        .risk-medium { color: #ffc107; font-weight: bold; }
+        .risk-low { color: #28a745; }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6c757d;
+        }
+
+        .empty-state .icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px 20px;
+            color: #6c757d;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 16px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar with History -->
+        <div class="sidebar">
+            <div class="header">
+                <h1>Perspect AI</h1>
+            </div>
+            
+            <div class="controls">
+                <button class="analyze-btn" id="analyzeCurrent">Analyze Current Page</button>
+                <button class="clear-btn" id="clearHistory">Clear History</button>
+            </div>
+            
+            <div class="history-list" id="historyList">
+                <!-- History items will be populated here -->
+            </div>
+        </div>
+
+        <!-- Main Analysis View -->
+        <div class="main-content">
+            <div class="analysis-header" id="analysisHeader" style="display: none;">
+                <h2 id="analysisTitle">Analysis Report</h2>
+                <div class="analysis-url" id="analysisUrl"></div>
+                <div class="analysis-overview" id="analysisOverview">
+                    <!-- Overview cards will be populated here -->
+                </div>
+            </div>
+
+            <div class="analysis-body" id="analysisBody">
+                <div class="empty-state" id="emptyState">
+                    <div class="icon">🔍</div>
+                    <h3>No Analysis Selected</h3>
+                    <p>Analyze a webpage or select from history to view results</p>
+                </div>
+
+                <div class="loading" id="loadingState" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Analyzing current page...</p>
+                </div>
+
+                <div id="analysisContent" style="display: none;">
+                    <!-- Analysis content will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
